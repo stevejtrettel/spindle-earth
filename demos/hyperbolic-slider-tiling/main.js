@@ -21,7 +21,7 @@ import { NumericalCurve } from '@/curves/NumericalCurve.js';
 import { quadrature } from '@/ode/quadrature.js';
 import { Slider } from '@/ui/Slider.js';
 
-import fermiGridFrag from './shaders/geodesic.frag.glsl?raw';
+import fermiGridFrag from './shaders/pentagon.frag.glsl?raw';
 
 // --- Scene setup ---
 
