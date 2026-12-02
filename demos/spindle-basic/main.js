@@ -111,7 +111,6 @@ const mesh = new SurfaceMesh(surface, {
 
 scene.add(mesh);
 
-
 // --- Animate ---
 
 const clock = new THREE.Clock();

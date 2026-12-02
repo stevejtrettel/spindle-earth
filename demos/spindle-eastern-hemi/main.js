@@ -14,7 +14,6 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { SurfaceMesh } from '@/surfaces/SurfaceMesh.js';
 import { NumericalCurve } from '@/curves/NumericalCurve.js';
 import { quadrature } from '@/ode/quadrature.js';
-import { Slider } from '@/ui/Slider.js';
 
 import wedgeEquirectVert from './shaders/wedge-equirect.vert.glsl?raw';
 import wedgeEquirectFrag from './shaders/wedge-equirect.frag.glsl?raw';
@@ -136,12 +135,6 @@ const mesh = new SurfaceMesh(surface, {
 });
 
 scene.add(mesh);
-
-// Specific value of a to get adjusted for a custom Earth texture for the eastern hemisphere.
-const imgWidth = 4679; // pixels
-const imgHeight = 4096; // pixels
-
-const a = imgWidth / (2*imgHeight);
 
 // --- Animate ---
 

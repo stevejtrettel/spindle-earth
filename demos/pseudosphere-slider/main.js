@@ -120,7 +120,11 @@ function setA(a) {
 
 // --- Slider ---
 
-new Slider({ label: 'a', min: 0.05, max: 0.95, step: 0.01, value: 0.25, onChange: setA });
+new Slider({
+  label: 'a',
+  min: 0.05, max: 0.95, step: 0.01, value: 0.25,
+  onChange: setA,
+});
 
 // --- Animate ---
 

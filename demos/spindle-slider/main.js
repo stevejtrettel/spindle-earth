@@ -148,7 +148,12 @@ function setA(a) {
 
 // --- Slider ---
 
-new Slider({ label: 'a', min: 0.05, max: 2, step: 0.01, value: 0.5, onChange: setA });
+new Slider({
+  label: 'a',
+  min: 0.05, max: 2, step: 0.01, value: 0.5,
+  ticks: [1],   // the round sphere
+  onChange: setA,
+});
 
 // --- Animate ---
 

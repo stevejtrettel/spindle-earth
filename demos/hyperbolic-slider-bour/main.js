@@ -25,7 +25,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 import { SurfaceMesh } from '@/surfaces/SurfaceMesh.js';
 import { NumericalCurve } from '@/curves/NumericalCurve.js';
-import { Slider } from '@/ui/Slider.js';
+import { Panel } from '@/ui/Slider.js';
+
 
 import pentagonFrag from './shaders/pentagon.frag.glsl?raw';
 
@@ -265,32 +266,27 @@ function getCMax() {
   return computeCMax(currentA) * 0.97;
 }
 
-const sliderA = new Slider({
+const panel = new Panel();
+
+panel.addSlider({
   label: 'a',
   min: 0.1, max: 2, step: 0.01, value: currentA,
-  format: v => `a = ${v.toFixed(2)}`,
   onChange: v => {
     currentA = v;
+    // The pitch ceiling depends on a, so retune the c slider; setRange
+    // clamps c into the new range and hands back where it landed.
     const cMax = getCMax();
-    sliderC.input.max = cMax;
-    sliderC.input.step = cMax / 100;
-    if (currentC > cMax) {
-      currentC = cMax;
-      sliderC.input.value = currentC;
-      sliderC.labelEl.textContent = sliderC._format(currentC);
-    }
+    currentC = sliderC.setRange({ max: cMax, step: cMax / 100 });
     rebuild();
   },
 });
 
-const sliderC = new Slider({
+const sliderC = panel.addSlider({
   label: 'c',
   min: 0, max: getCMax(), step: getCMax() / 100, value: currentC,
-  format: v => `pitch c = ${v.toFixed(3)}`,
+  format: v => v.toFixed(3),
   onChange: v => { currentC = v; rebuild(); },
 });
-
-sliderC.container.style.bottom = '72px';
 
 // --- Animate ---
 

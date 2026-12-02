@@ -172,10 +172,10 @@ function setTwist(t) {
 new Slider({
   label: 't',
   min: 0.15,
-  max: Math.PI / 2 - 0.05,
+  max: initialT,
   step: 0.01,
   value: initialT,
-  format: v => `twist t = ${v.toFixed(2)} (${(v * 180 / Math.PI).toFixed(0)}\u00B0)`,
+  format: v => `${(v * 180 / Math.PI).toFixed(0)}\u00B0`,
   onChange: setTwist,
 });
 

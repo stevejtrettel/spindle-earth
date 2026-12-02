@@ -140,8 +140,8 @@ function setA(a) {
 // --- Slider ---
 
 new Slider({
-  label: 'a', min: 0.1, max: 2, step: 0.01, value: initialA,
-  format: v => `a = ${v.toFixed(2)}  (strip width = ${(2 * Math.asinh(1 / v)).toFixed(2)})`,
+  label: 'a',
+  min: 0.1, max: 2, step: 0.01, value: initialA,
   onChange: setA,
 });
 
